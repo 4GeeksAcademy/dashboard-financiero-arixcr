@@ -118,11 +118,11 @@ de estos directorios existe.
 **Regla:** Mantener la estructura de directorios que `AGENTS.md` describe. Crear
 `.gitkeep` en cada uno para que persistan vacíos si es necesario.
 
-### D-2 — Crear el archivo `frontend/.env.example`
-**Hecho:** `README.md` (línea "copy `frontend/.env.example` to `.env`") referencia
-un archivo que no existe en el repositorio.  
-**Regla:** Incluir siempre los archivos `.env.example` referenciados en la
-documentación, con valores placeholder documentados.
+### D-2 — Mantener `frontend/.env.example` sincronizado con el código
+**Hecho:** `README.md` referencia `frontend/.env.example` y el archivo **sí existe**.
+Contiene `VITE_API_BASE_URL=` que se usa en `App.tsx` vía `import.meta.env.VITE_API_BASE_URL`.  
+**Regla:** Mantener `.env.example` sincronizado con las variables de entorno reales
+que el código consume. Cualquier nueva variable `VITE_*` debe agregarse aquí.
 
 ### D-3 — README bilingüe con secciones ocultas para badges
 **Hecho:** `README.md` usa comentarios HTML `<!-- hide -->`/`<!-- endhide -->` para

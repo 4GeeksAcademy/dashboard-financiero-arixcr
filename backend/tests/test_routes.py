@@ -3,21 +3,21 @@ from datetime import date
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.routes import filter_movements_by_date, generate_mock_movements
+from app.routes import MOCK_SEED, filter_movements_by_date, generate_mock_movements
 
 
 client = TestClient(app)
 
 
 def test_generate_mock_movements_returns_full_year_sorted_data():
-    movements = generate_mock_movements(seed=42)
+    movements = generate_mock_movements(seed=MOCK_SEED)
 
     assert len(movements) == 360
     assert movements == sorted(movements, key=lambda item: item.create_date)
 
 
 def test_filter_movements_by_date_includes_range_edges():
-    movements = generate_mock_movements(seed=42)
+    movements = generate_mock_movements(seed=MOCK_SEED)
     target_date = movements[0].create_date
 
     filtered = filter_movements_by_date(movements, target_date, target_date)

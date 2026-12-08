@@ -16,6 +16,8 @@ GroupBy = Literal["day", "week", "month"]
 
 OUTCOME_CATEGORIES = ["suppliers", "operational", "administrative", "others"]
 
+MOCK_SEED: int = 42
+
 router = APIRouter()
 
 
@@ -252,7 +254,7 @@ def get_metrics(
     category: Category | None = Query(default=None),
     operation_type: OperationType | None = Query(default=None),
 ) -> list[FinancialMovement]:
-    movements = generate_mock_movements(seed=42)
+    movements = generate_mock_movements(seed=MOCK_SEED)
     filtered = filter_movements(
         movements, start_date, end_date, category, operation_type
     )
@@ -261,7 +263,7 @@ def get_metrics(
 
 @router.get("/api/metrics/facets", response_model=MetricsFacets)
 def get_metrics_facets() -> MetricsFacets:
-    movements = generate_mock_movements(seed=42)
+    movements = generate_mock_movements(seed=MOCK_SEED)
     return build_metrics_facets(movements)
 
 
@@ -274,7 +276,7 @@ def get_metrics_summary(
     operation_type: OperationType | None = Query(default=None),
     business_type: BusinessType | None = Query(default=None),
 ) -> list[MetricsSummaryItem]:
-    movements = generate_mock_movements(seed=42)
+    movements = generate_mock_movements(seed=MOCK_SEED)
     if business_type is not None:
         movements = [
             item for item in movements if item.business_type == business_type]
@@ -292,7 +294,7 @@ def get_top_categories(
     end_date: date | None = Query(default=None),
     business_type: BusinessType | None = Query(default=None),
 ) -> list[TopCategoryItem]:
-    movements = generate_mock_movements(seed=42)
+    movements = generate_mock_movements(seed=MOCK_SEED)
     if business_type is not None:
         movements = [
             item for item in movements if item.business_type == business_type]
@@ -308,7 +310,7 @@ def get_metrics_comparison(
     end_date: date = Query(...),
     business_type: BusinessType | None = Query(default=None),
 ) -> MetricsComparison:
-    movements = generate_mock_movements(seed=42)
+    movements = generate_mock_movements(seed=MOCK_SEED)
     if business_type is not None:
         movements = [
             item for item in movements if item.business_type == business_type]
@@ -347,7 +349,7 @@ def get_metrics_alerts(
     end_date: date | None = Query(default=None),
     business_type: BusinessType | None = Query(default=None),
 ) -> list[MetricsAlert]:
-    movements = generate_mock_movements(seed=42)
+    movements = generate_mock_movements(seed=MOCK_SEED)
     if business_type is not None:
         movements = [
             item for item in movements if item.business_type == business_type]
@@ -367,7 +369,7 @@ def get_b2b_metrics(
     operation_type: OperationType | None = Query(default=None),
 ) -> list[FinancialMovement]:
     movements = [
-        movement for movement in generate_mock_movements(seed=42) if movement.business_type == "B2B"
+        movement for movement in generate_mock_movements(seed=MOCK_SEED) if movement.business_type == "B2B"
     ]
     filtered = filter_movements(
         movements, start_date, end_date, category, operation_type
@@ -383,7 +385,7 @@ def get_b2c_metrics(
     operation_type: OperationType | None = Query(default=None),
 ) -> list[FinancialMovement]:
     movements = [
-        movement for movement in generate_mock_movements(seed=42) if movement.business_type == "B2C"
+        movement for movement in generate_mock_movements(seed=MOCK_SEED) if movement.business_type == "B2C"
     ]
     filtered = filter_movements(
         movements, start_date, end_date, category, operation_type
